@@ -1428,8 +1428,9 @@ function getPageFromURL() {
   if (path.startsWith('/video/')) {
     const videoId = path.split('/')[2];
     if (videoId) {
-      // Video ID'yi al ve videoyu oynat
-      setTimeout(() => playVideo(parseInt(videoId)), 100);
+      // Video ID'yi al ve videoyu oynat (numeric veya share_id)
+      const idArg = /^\d+$/.test(videoId) ? parseInt(videoId) : videoId;
+      setTimeout(() => playVideo(idArg), 100);
       return 'home';
     }
   }
@@ -1438,7 +1439,8 @@ function getPageFromURL() {
     const videoId = path.split('/')[2];
     if (videoId) {
       // Reals ID'yi al ve reals'ı oynat
-      setTimeout(() => openShortFromHome(parseInt(videoId)), 100);
+      const idArg = /^\d+$/.test(videoId) ? parseInt(videoId) : videoId;
+      setTimeout(() => openShortFromHome(idArg), 100);
       return 'reals';
     }
   }
@@ -1447,7 +1449,8 @@ function getPageFromURL() {
     const songId = path.split('/')[2];
     if (songId) {
       // Şarkı ID'yi al ve şarkıyı oynat
-      setTimeout(() => playSong(parseInt(songId)), 100);
+      const idArg = /^\d+$/.test(songId) ? parseInt(songId) : songId;
+      setTimeout(() => playSong(idArg), 100);
       return 'ts-music';
     }
   }
@@ -1456,7 +1459,8 @@ function getPageFromURL() {
     const photoId = path.split('/')[2];
     if (photoId) {
       // Foto ID'yi al ve fotoyu oynat
-      setTimeout(() => playVideo(parseInt(photoId)), 100);
+      const idArg = /^\d+$/.test(photoId) ? parseInt(photoId) : photoId;
+      setTimeout(() => playVideo(idArg), 100);
       return 'home';
     }
   }
@@ -1474,7 +1478,8 @@ function getPageFromURL() {
     const channelId = path.split('/')[2];
     if (channelId) {
       // Kanal ID'yi al ve kanalı aç
-      setTimeout(() => viewChannel(parseInt(channelId)), 100);
+      const idArg = /^\d+$/.test(channelId) ? parseInt(channelId) : channelId;
+      setTimeout(() => viewChannel(idArg), 100);
       return 'home';
     }
   }
@@ -2173,28 +2178,28 @@ function _openMobileChatDirect(friendId, friendName, friendPhoto) {
 
   try {
     const htmlContent = `
-      <div class="mobile-chat-fullscreen" style="display:flex;flex-direction:column;height:100vh;width:100%;position:fixed;top:0;left:0;z-index:9999;background:var(--yt-spec-base-background);">
+      <div class="mobile-chat-fullscreen">
         <div class="mobile-chat-header">
           <button onclick="loadMessagesPage()" style="background:none;border:none;color:var(--yt-spec-text-primary);cursor:pointer;padding:8px 12px 8px 4px;font-size:20px;flex-shrink:0;">
             <i class="fas fa-arrow-left"></i>
           </button>
           <div style="position:relative;flex-shrink:0;">
-            <img src="${friendPhoto}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;" />
+            <img src="${friendPhoto}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(friendName)}&background=ff0033&color=fff&size=48'" />
           </div>
           <div style="flex:1;min-width:0;margin-left:10px;">
             <p style="font-size:15px;font-weight:600;">${friendName}</p>
           </div>
         </div>
-        <div class="chat-messages" id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;">
+        <div class="chat-messages" id="chatMessages">
           <div style="text-align:center;padding:40px 20px;color:var(--yt-spec-text-secondary);">
             <div class="yt-loading" style="margin:0 auto;"><div class="yt-spinner"></div></div>
             <p style="margin-top:12px;">Mesajlar yükleniyor...</p>
           </div>
         </div>
-        <div class="chat-input-wrapper" style="border-top:1px solid rgba(255,255,255,0.1);padding:12px;background:var(--yt-spec-base-background);">
-          <div class="chat-input-area" style="display:flex;gap:8px;align-items:center;">
-            <textarea id="chatInput" class="chat-input chat-textarea" placeholder="Mesaj yaz..." style="flex:1;resize:none;height:40px;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage(${friendId});}"></textarea>
-            <button class="chat-send-btn" onclick="event.preventDefault(); event.stopPropagation(); sendMessage(${friendId});" style="padding:10px 16px; background:var(--yt-spec-brand-background-solid); border:none; border-radius:8px; color:white; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; min-width:48px; height:48px;"><i class="fas fa-paper-plane"></i></button>
+        <div class="chat-input-wrapper">
+          <div class="chat-input-area">
+            <textarea id="chatInput" class="chat-input chat-textarea" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage(${friendId});}"></textarea>
+            <button class="chat-send-btn" onclick="event.preventDefault();event.stopPropagation();sendMessage(${friendId});"><i class="fas fa-paper-plane"></i></button>
           </div>
         </div>
       </div>
@@ -4756,18 +4761,20 @@ async function showPhotoPage(video) {
 
         <!-- Yorumlar -->
         ${video.comments_enabled ? `
-          <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
-            <h3 style="font-size:15px; font-weight:600; margin-bottom:14px;">Yorumlar</h3>
-            <div style="display:flex; gap:10px; margin-bottom:16px;">
-              <img src="${getProfilePhotoUrl(currentUser.profile_photo)}" style="width:32px; height:32px; border-radius:50%; object-fit:cover; flex-shrink:0;" />
-              <div style="flex:1; display:flex; gap:8px;">
-                <input type="text" id="commentInput" class="yt-input" placeholder="Yorum ekle..." style="margin-bottom:0; height:36px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addComment(${video.id})}" />
-                <button class="yt-btn" onclick="addComment(${video.id})" style="height:36px; padding:0 14px; font-size:13px;">Gönder</button>
+          <div class="tt-comments-section" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
+            <div class="tt-comments-title"><i class="fas fa-comments"></i> Yorumlar <span class="tt-comment-count" id="commentCount">${video.comment_count || 0}</span></div>
+            ${currentUser ? `
+            <div class="tt-comment-form">
+              <img src="${getProfilePhotoUrl(currentUser.profile_photo)}" class="tt-comment-form-avatar" onerror="onProfilePhotoError(this)" />
+              <div class="tt-comment-input-wrap">
+                <textarea id="commentInput" class="tt-comment-textarea" placeholder="Yorumunuzu yazın..." rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addComment(${video.id})}"></textarea>
+                <button class="tt-comment-submit-btn" onclick="addComment(${video.id})"><i class="fas fa-paper-plane"></i></button>
               </div>
             </div>
+            ` : `<div class="tt-comment-login-note"><button onclick="showLoginPrompt()" class="tt-comment-login-btn"><i class="fas fa-sign-in-alt"></i> Giriş yap</button></div>`}
             <div id="commentsList" data-owner-id="${video.user_id || ''}"></div>
           </div>
-        ` : '<p style="color:var(--yt-spec-text-secondary); font-size:13px;">Yorumlar kapalı</p>'}
+        ` : '<p style="color:var(--yt-spec-text-secondary); font-size:13px; margin-top:12px;">Yorumlar kapalı</p>'}
       </div>
     </div>
   `;
@@ -4892,26 +4899,24 @@ async function playVideo(videoId) {
 
           <!-- Yorumlar -->
           ${video.comments_enabled ? `
-            <div class="watch-comments">
-              <h3 style="font-size:18px; font-weight:500; margin-bottom:20px;">Yorumlar</h3>
+            <div class="tt-comments-section">
+              <div class="tt-comments-title"><i class="fas fa-comments"></i> Yorumlar <span class="tt-comment-count" id="commentCount">${video.comment_count || 0}</span></div>
               ${currentUser ? `
-              <div style="display:flex; gap:12px; margin-bottom:24px;">
-                <img src="${getProfilePhotoUrl(currentUser?.profile_photo)}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; flex-shrink:0;" />
-                <div style="flex:1; display:flex; gap:8px;">
-                  <input type="text" id="commentInput" class="yt-input" placeholder="Yorum ekle..." style="margin-bottom:0;" onkeydown="if(event.key==='Enter'){event.preventDefault();addComment(${video.id})}" />
-                  <button class="yt-btn" onclick="addComment(${video.id})">Gönder</button>
+              <div class="tt-comment-form">
+                <img src="${getProfilePhotoUrl(currentUser?.profile_photo)}" class="tt-comment-form-avatar" onerror="onProfilePhotoError(this)" />
+                <div class="tt-comment-input-wrap">
+                  <textarea id="commentInput" class="tt-comment-textarea" placeholder="Yorumunuzu yazın..." rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addComment(${video.id})}"></textarea>
+                  <button class="tt-comment-submit-btn" onclick="addComment(${video.id})"><i class="fas fa-paper-plane"></i></button>
                 </div>
               </div>
               ` : `
-              <div style="margin-bottom:16px;">
-                <button onclick="showLoginPrompt()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--yt-spec-text-primary);padding:10px 20px;border-radius:20px;cursor:pointer;font-size:13px;width:100%;text-align:center;">
-                  <i class="fas fa-sign-in-alt" style="margin-right:6px;"></i>Yorum yapmak için giriş yap
-                </button>
+              <div class="tt-comment-login-note">
+                <button onclick="showLoginPrompt()" class="tt-comment-login-btn"><i class="fas fa-sign-in-alt"></i> Yorum yapmak için giriş yap</button>
               </div>
               `}
               <div id="commentsList" data-owner-id="${video.user_id || ''}"></div>
             </div>
-          ` : '<p style="color: var(--yt-spec-text-secondary); padding: 20px 0;">Yorumlar kapalı</p>'}
+          ` : '<p class="tt-comments-disabled">Yorumlar kapalı</p>'}
         </div>
       </div>
     `;
@@ -4921,7 +4926,7 @@ async function playVideo(videoId) {
       const style = document.createElement('style');
       style.id = 'watchPageStyle';
       style.textContent = `
-        .watch-page { display: flex; gap: 24px; max-width: 1280px; }
+        .watch-page { display: flex; gap: 24px; max-width: 1280px; padding: 16px; }
         .watch-primary { flex: 1; min-width: 0; }
         .watch-player-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
         .watch-title { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
@@ -4933,11 +4938,15 @@ async function playVideo(videoId) {
         .watch-action-btn.active { background: var(--yt-spec-text-primary); color: var(--yt-spec-base-background); }
         .watch-channel-row { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px; }
         .watch-channel-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; cursor: pointer; flex-shrink: 0; }
-        .watch-channel-info { flex: 1; cursor: pointer; }
-        .watch-channel-name { font-size: 16px; font-weight: 500; }
+        .watch-channel-info { flex: 1; cursor: pointer; min-width: 0; }
+        .watch-channel-name { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .watch-channel-subs { font-size: 13px; color: var(--yt-spec-text-secondary); margin-top: 2px; }
         .watch-description { background: var(--yt-spec-raised-background); border-radius: 12px; padding: 16px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; color: var(--yt-spec-text-secondary); }
-        .watch-comments { margin-top: 8px; }
+        @media (max-width: 768px) {
+          .watch-page { padding: 8px; gap: 0; }
+          .watch-title { font-size: 16px; }
+          .watch-player-container { border-radius: 0; margin-left: -8px; margin-right: -8px; aspect-ratio: 16/9; }
+        }
       `;
       document.head.appendChild(style);
     }
@@ -5217,10 +5226,8 @@ async function loadComments(videoId, videoOwnerId = null) {
     if (!currentUser || !currentUser.id) {
       // Misafir: yorumları göster ama yorum yapma alanını gizle
       const commentsList = document.getElementById('commentsList');
-      const commentInput = document.getElementById('commentInput');
-      const commentSubmitBtn = document.querySelector('[onclick*="addComment"]');
-      if (commentInput) commentInput.style.display = 'none';
-      if (commentSubmitBtn) commentSubmitBtn.style.display = 'none';
+      const commentForm = document.querySelector('.tt-comment-form');
+      if (commentForm) commentForm.style.display = 'none';
       // Yorumları yine de yükle
       const response = await fetch(`${API_URL}/comments/${videoId}?userId=0`);
       if (!response.ok) {
@@ -5233,12 +5240,9 @@ async function loadComments(videoId, videoOwnerId = null) {
           commentsList.innerHTML = '<p style="color:var(--yt-spec-text-secondary);padding:8px 0;font-size:13px;">Henüz yorum yok</p>';
         } else {
           commentsList.innerHTML = comments.map(c => renderComment(c, videoId, false, videoOwnerId)).join('');
+          const countEl = document.getElementById('commentCount');
+          if (countEl) countEl.textContent = comments.length;
         }
-        // Yorum yapmak için giriş butonu
-        const loginNote = document.createElement('div');
-        loginNote.style.cssText = 'text-align:center;padding:12px;margin-top:8px;';
-        loginNote.innerHTML = '<button onclick="showLoginPrompt()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--yt-spec-text-primary);padding:8px 20px;border-radius:20px;cursor:pointer;font-size:13px;"><i class="fas fa-sign-in-alt" style="margin-right:6px;"></i>Yorum yapmak için giriş yap</button>';
-        commentsList.appendChild(loginNote);
       }
       return;
     }
@@ -5280,6 +5284,10 @@ async function loadComments(videoId, videoOwnerId = null) {
     const sortedComments = [...pinnedComments, ...regularComments];
 
     commentsList.innerHTML = sortedComments.map(c => renderComment(c, videoId, false, videoOwnerId)).join('');
+    
+    // Yorum sayısını güncelle
+    const countEl = document.getElementById('commentCount');
+    if (countEl) countEl.textContent = sortedComments.length;
   } catch (error) {
     console.error('Yorumlar yükleme hatası:', error);
     const commentsList = document.getElementById('commentsList');
@@ -5297,8 +5305,8 @@ async function loadComments(videoId, videoOwnerId = null) {
 }
 
 function renderComment(c, videoId, isReply = false, videoOwnerId = null) {
-  const likeActive = c.user_like === 1 ? 'color:#4caf50;' : '';
-  const dislikeActive = c.user_like === -1 ? 'color:#f44336;' : '';
+  const likeActive = c.user_like === 1;
+  const dislikeActive = c.user_like === -1;
   // == kullan (string/number karışıklığı için)
   const isOwner = videoOwnerId != null && currentUser && currentUser.id == videoOwnerId;
   const isCommentOwner = currentUser && currentUser.id == c.user_id;
@@ -5311,61 +5319,57 @@ function renderComment(c, videoId, isReply = false, videoOwnerId = null) {
   
   // Kullanıcı rolü ve renk bilgisi
   const roleInfo = getUserRoleInfo(c.role || 'user');
-  const roleIcon = roleInfo.icon ? ` <i class="fas ${roleInfo.icon}" style="font-size:12px;cursor:pointer" title="${roleInfo.text}" onclick="showRoleInfo('${c.role || 'user'}')"></i>` : '';
-  const userNameWithRole = `<span style="color:${roleInfo.color};font-weight:500">${c.nickname}${roleIcon}</span>`;
+  const roleIcon = roleInfo.icon ? ` <i class="fas ${roleInfo.icon}" style="font-size:11px;cursor:pointer;color:${roleInfo.color};" title="${roleInfo.text}" onclick="showRoleInfo('${c.role || 'user'}')"></i>` : '';
   
+  // Zaman formatla
+  const timeStr = (() => {
+    if (!c.created_at) return '';
+    const d = new Date(c.created_at);
+    const now = new Date();
+    const sec = Math.floor((now - d) / 1000);
+    if (sec < 60) return 'az önce';
+    if (sec < 3600) return Math.floor(sec/60) + ' dk önce';
+    if (sec < 86400) return Math.floor(sec/3600) + ' sa önce';
+    if (sec < 604800) return Math.floor(sec/86400) + ' gün önce';
+    return d.toLocaleDateString('tr-TR');
+  })();
+
   return `
-    <div style="display:flex; gap:12px; margin-bottom:${isReply ? '12px' : '20px'}; ${isReply ? 'margin-left:48px;' : ''} ${isPinned ? 'background:rgba(255,0,51,0.05); padding:12px; border-radius:8px; border-left:3px solid var(--yt-spec-brand-background-solid);' : ''} ${isHidden ? 'opacity:0.5;' : ''}">
-      <img src="${getProfilePhotoUrl(c.profile_photo)}" style="width:${isReply ? '28px' : '36px'}; height:${isReply ? '28px' : '36px'}; border-radius:50%; object-fit:cover; flex-shrink:0;" />
-      <div style="flex:1;">
-        ${isPinned ? '<div style="font-size:11px; color:var(--yt-spec-brand-background-solid); margin-bottom:4px; font-weight:600;"><i class="fas fa-thumbtack"></i> SABİTLENDİ</div>' : ''}
-        ${isHidden ? '<div style="font-size:11px; color:#ff9800; margin-bottom:4px; font-weight:600;"><i class="fas fa-eye-slash"></i> ASKIDA</div>' : ''}
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-          ${userNameWithRole}
-          ${likedByOwner ? '<span style="font-size:11px; background:rgba(255,0,51,0.15); color:var(--yt-spec-brand-background-solid); padding:2px 6px; border-radius:10px; font-weight:600;"><i class="fas fa-heart"></i> Beğenildi</span>' : ''}
-          <span style="font-size:12px; color:var(--yt-spec-text-secondary);">${c.created_at || ''}</span>
+    <div class="tt-comment ${isReply ? 'tt-comment-reply' : ''} ${isPinned ? 'tt-comment-pinned' : ''} ${isHidden ? 'tt-comment-hidden' : ''}" id="comment_${c.id}">
+      <img src="${getProfilePhotoUrl(c.profile_photo)}" class="tt-comment-avatar" onerror="onProfilePhotoError(this)" />
+      <div class="tt-comment-body">
+        ${isPinned ? '<div class="tt-comment-badge-pin"><i class="fas fa-thumbtack"></i> Sabitlendi</div>' : ''}
+        ${isHidden ? '<div class="tt-comment-badge-hidden"><i class="fas fa-eye-slash"></i> Askıda</div>' : ''}
+        <div class="tt-comment-header">
+          <span class="tt-comment-author" style="color:${roleInfo.color}">${c.nickname}${roleIcon}</span>
+          ${likedByOwner ? '<span class="tt-comment-liked-badge"><i class="fas fa-heart"></i></span>' : ''}
+          <span class="tt-comment-time">${timeStr}</span>
         </div>
-        <p style="font-size:14px; line-height:1.5; margin-bottom:8px;">${c.comment_text}</p>
-        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-          <button onclick="likeComment(${c.id}, 1, ${videoId})" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary); display:flex; align-items:center; gap:4px; ${likeActive}">
-            <i class="fas fa-thumbs-up"></i> ${c.likes || 0}
+        <p class="tt-comment-text">${c.comment_text}</p>
+        <div class="tt-comment-actions">
+          <button class="tt-comment-btn ${likeActive ? 'active-like' : ''}" onclick="likeComment(${c.id}, 1, ${videoId})">
+            <i class="fas fa-thumbs-up"></i><span>${c.likes || 0}</span>
           </button>
-          <button onclick="likeComment(${c.id}, -1, ${videoId})" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary); display:flex; align-items:center; gap:4px; ${dislikeActive}">
-            <i class="fas fa-thumbs-down"></i> ${c.dislikes || 0}
+          <button class="tt-comment-btn ${dislikeActive ? 'active-dislike' : ''}" onclick="likeComment(${c.id}, -1, ${videoId})">
+            <i class="fas fa-thumbs-down"></i><span>${c.dislikes || 0}</span>
           </button>
-          ${!isReply ? `<button onclick="toggleReplyBox(${c.id}, ${videoId})" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary);">
-            <i class="fas fa-reply"></i> Yanıtla
-          </button>` : ''}
-          ${!isReply && c.reply_count > 0 ? `<button onclick="loadReplies(${c.id}, ${videoId}, ${videoOwnerId})" id="repliesBtn_${c.id}" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-call-to-action);">
-            <i class="fas fa-chevron-down"></i> ${c.reply_count} yanıt
-          </button>` : ''}
+          ${!isReply ? `<button class="tt-comment-btn" onclick="toggleReplyBox(${c.id}, ${videoId})"><i class="fas fa-reply"></i> Yanıtla</button>` : ''}
+          ${!isReply && c.reply_count > 0 ? `<button class="tt-comment-btn tt-replies-btn" onclick="loadReplies(${c.id}, ${videoId}, ${videoOwnerId})" id="repliesBtn_${c.id}"><i class="fas fa-chevron-down"></i> ${c.reply_count} yanıt</button>` : ''}
           ${isCommentOwner ? `
-            <button onclick="editComment(${c.id})" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary);" title="Düzenle">
-              <i class="fas fa-pen"></i>
-            </button>
-            <button onclick="deleteMyComment(${c.id}, ${videoId})" style="background:none; border:none; cursor:pointer; font-size:13px; color:#f44336;" title="Sil">
-              <i class="fas fa-trash"></i>
-            </button>
+            <button class="tt-comment-btn" onclick="deleteMyComment(${c.id}, ${videoId})" title="Sil" style="color:#f44336;"><i class="fas fa-trash"></i></button>
           ` : ''}
           ${isOwner && !isReply ? `
-            <button onclick="showCommentMenu(${c.id}, ${videoId}, ${isPinned}, ${isHidden}, ${likedByOwner})" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary);">
-              <i class="fas fa-ellipsis-v"></i>
-            </button>
-          ` : ''}
-          ${currentUser && !isCommentOwner ? `
-            <button onclick="blockUserFromComment(${c.user_id}, '${c.nickname}')" style="background:none; border:none; cursor:pointer; font-size:13px; color:var(--yt-spec-text-secondary);" title="Engelle">
-              <i class="fas fa-ban"></i>
-            </button>
+            <button class="tt-comment-btn" onclick="showCommentMenu(${c.id}, ${videoId}, ${isPinned}, ${isHidden}, ${likedByOwner})"><i class="fas fa-ellipsis-v"></i></button>
           ` : ''}
         </div>
-        <div id="replyBox_${c.id}" style="display:none; margin-top:8px;">
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="replyInput_${c.id}" class="yt-input" placeholder="Yanıt yaz..." style="margin-bottom:0;" />
-            <button class="yt-btn" onclick="addReply(${c.id}, ${videoId})">Gönder</button>
-            <button class="yt-btn yt-btn-secondary" onclick="document.getElementById('replyBox_${c.id}').style.display='none'">İptal</button>
+        <div id="replyBox_${c.id}" style="display:none; margin-top:10px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" id="replyInput_${c.id}" class="yt-input" placeholder="Yanıt yaz..." style="margin-bottom:0; flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addReply(${c.id}, ${videoId})}" />
+            <button class="yt-btn" onclick="addReply(${c.id}, ${videoId})" style="height:38px;padding:0 14px;">Gönder</button>
+            <button class="yt-btn yt-btn-secondary" onclick="document.getElementById('replyBox_${c.id}').style.display='none'" style="height:38px;padding:0 12px;">İptal</button>
           </div>
         </div>
-        <div id="replies_${c.id}"></div>
+        <div id="replies_${c.id}" class="tt-replies-container"></div>
       </div>
     </div>
   `;
@@ -5460,7 +5464,9 @@ async function addComment(videoId) {
     // videoOwnerId'yi data-owner attribute'undan al
     const ownerEl = document.getElementById('commentsList');
     const ownerId = ownerEl?.dataset?.ownerId ? parseInt(ownerEl.dataset.ownerId) : null;
-    loadComments(videoId, ownerId);
+    await loadComments(videoId, ownerId);
+    // Yorum eklendi bildirimi
+    showToast('Yorum eklendi', 'success');
   } catch (error) {
     console.error('Yorum ekleme hatası:', error);
     showToast('Yorum eklenemedi', 'error');

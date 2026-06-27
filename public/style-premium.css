@@ -3369,3 +3369,367 @@ body {
 @media (min-width: 769px) {
   #tsMusicHeaderBtn { display: none !important; }
 }
+
+
+/* ==================== YORUM SİSTEMİ - DEMLİK FORUM STİLİ ==================== */
+.tt-comments-section {
+  margin-top: 24px;
+}
+
+.tt-comments-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--yt-spec-text-primary);
+}
+
+.tt-comment-count {
+  background: var(--yt-spec-brand-background-solid, #ff0033);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.tt-comments-disabled {
+  color: var(--yt-spec-text-secondary);
+  padding: 16px 0;
+  font-size: 14px;
+}
+
+/* Yorum formu */
+.tt-comment-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  background: var(--yt-spec-raised-background, #212121);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.tt-comment-form-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tt-comment-input-wrap {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.tt-comment-textarea {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--yt-spec-text-primary);
+  font-size: 14px;
+  padding: 10px 12px;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.tt-comment-textarea:focus {
+  border-color: var(--yt-spec-brand-background-solid, #ff0033);
+}
+
+.tt-comment-submit-btn {
+  background: var(--yt-spec-brand-background-solid, #ff0033);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.tt-comment-submit-btn:hover { opacity: 0.85; }
+
+.tt-comment-login-note {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.tt-comment-login-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--yt-spec-text-primary);
+  padding: 10px 24px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.tt-comment-login-btn:hover { background: rgba(255,255,255,0.12); }
+
+/* Yorum kartı */
+.tt-comment {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.2s ease;
+}
+
+.tt-comment-reply {
+  margin-left: 44px;
+  margin-bottom: 12px;
+}
+
+.tt-comment-pinned {
+  background: rgba(255,0,51,0.04);
+  border: 1px solid rgba(255,0,51,0.12);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.tt-comment-hidden {
+  opacity: 0.55;
+}
+
+.tt-comment-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tt-comment-reply .tt-comment-avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.tt-comment-body {
+  flex: 1;
+  background: var(--yt-spec-raised-background, #1a1a1a);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.tt-comment-badge-pin {
+  font-size: 11px;
+  color: var(--yt-spec-brand-background-solid, #ff0033);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tt-comment-badge-hidden {
+  font-size: 11px;
+  color: #ff9800;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tt-comment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.tt-comment-author {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tt-comment-liked-badge {
+  background: rgba(255,0,51,0.15);
+  color: var(--yt-spec-brand-background-solid, #ff0033);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.tt-comment-time {
+  font-size: 11px;
+  color: var(--yt-spec-text-secondary);
+  margin-left: auto;
+}
+
+.tt-comment-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.tt-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tt-comment-btn {
+  background: none;
+  border: none;
+  color: var(--yt-spec-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tt-comment-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--yt-spec-text-primary);
+}
+
+.tt-comment-btn.active-like { color: #4caf50; }
+.tt-comment-btn.active-dislike { color: #f44336; }
+
+.tt-replies-btn { color: var(--yt-spec-call-to-action, #3ea6ff) !important; }
+
+.tt-replies-container {
+  margin-top: 8px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== MOBİL CHAT - SAFE AREA DÜZELTMESİ ==================== */
+.mobile-chat-fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+  background: var(--yt-spec-base-background) !important;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh !important;
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.mobile-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: var(--yt-spec-base-background);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+  min-height: 56px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px;
+}
+
+.chat-input-wrapper {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: var(--yt-spec-base-background);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.chat-textarea {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  color: var(--yt-spec-text-primary);
+  font-size: 14px;
+  padding: 10px 14px;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  min-height: 40px;
+  max-height: 120px;
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.chat-send-btn {
+  background: var(--yt-spec-brand-background-solid, #ff0033);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+/* Mesaj baloncukları */
+.msg-bubble {
+  max-width: 75%;
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: break-word;
+  margin-bottom: 4px;
+}
+
+.msg-bubble-out {
+  background: var(--yt-spec-brand-background-solid, #ff0033);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+
+.msg-bubble-in {
+  background: var(--yt-spec-raised-background, #2a2a2a);
+  color: var(--yt-spec-text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  text-align: right;
+  margin-top: 2px;
+  padding: 0 2px;
+}

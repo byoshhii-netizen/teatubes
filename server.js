@@ -389,14 +389,14 @@ const pageRoutes = [
   '/sozlesme'
 ];
 
-// İçerik route'ları (dinamik ID'ler - hem numeric hem share_id)
+// İçerik route'ları (dinamik ID'ler - hem numeric hem share_id, kısa ve uzun)
 const contentRoutePatterns = [
-  /^\/video\/[a-zA-Z0-9]+$/,
-  /^\/reals\/[a-zA-Z0-9]+$/,
-  /^\/sarki\/[a-zA-Z0-9]+$/,
-  /^\/foto\/[a-zA-Z0-9]+$/,
-  /^\/metin\/[a-zA-Z0-9]+$/,
-  /^\/kanal\/\d+$/
+  /^\/video\/[a-zA-Z0-9_-]+$/,
+  /^\/reals\/[a-zA-Z0-9_-]+$/,
+  /^\/sarki\/[a-zA-Z0-9_-]+$/,
+  /^\/foto\/[a-zA-Z0-9_-]+$/,
+  /^\/metin\/[a-zA-Z0-9_-]+$/,
+  /^\/kanal\/[a-zA-Z0-9_-]+$/
 ];
 
 pageRoutes.forEach(route => {
@@ -405,14 +405,16 @@ pageRoutes.forEach(route => {
   });
 });
 
-// Dinamik içerik route'ları
-app.get('*', (req, res, next) => {
-  const isContentRoute = contentRoutePatterns.some(pattern => pattern.test(req.path));
-  if (isContentRoute) {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-  } else {
-    next();
-  }
+// Dinamik içerik route'ları - API ve statik dosyaları ATLAT
+app.get([
+  '/video/:id',
+  '/reals/:id',
+  '/sarki/:id',
+  '/foto/:id',
+  '/metin/:id',
+  '/kanal/:id'
+], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 // ==================== URL ROUTING END ====================
 
@@ -534,9 +536,13 @@ app.use('/api/*', (req, res) => {
   res.status(404).json({ error: 'API endpoint bulunamadı' });
 });
 
-// 404 handler - sadece API route'ları için
-app.use('/api/*', (req, res) => {
-  res.status(404).json({ error: 'API endpoint bulunamadı' });
+// SPA fallback - tüm bilinmeyen route'lar için index.html döndür
+app.use((req, res, next) => {
+  // API, statik dosya değilse SPA'ya yönlendir
+  if (req.path.startsWith('/api/') || req.path.match(/\.(js|css|png|jpg|jpeg|gif|ico|json|woff|woff2|svg|mp3|mp4)$/)) {
+    return next();
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // Error handler
