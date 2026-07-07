@@ -822,17 +822,17 @@ db.exec(`
 // Aktif rozet (profilde gösterilen)
 try { db.prepare('ALTER TABLE users ADD COLUMN active_badge_id INTEGER DEFAULT NULL').run(); } catch(e) {}
 
-// Demlikçi rozetini oluştur (sistem rozeti)
-const demlikBadge = db.prepare("SELECT id FROM badges WHERE name = 'Demlikçi'").get();
+// TeaTubeçi rozetini oluştur (sistem rozeti)
+const demlikBadge = db.prepare("SELECT id FROM badges WHERE name = 'TeaTubeçi'").get();
 if (!demlikBadge) {
   db.prepare("INSERT INTO badges (name, icon, color, name_color, description, is_system) VALUES (?, ?, ?, ?, ?, 1)")
-    .run('Demlikçi', 'fa-mug-hot', '#ffffff', '#ffffff', 'TeaTube üyesi');
-  console.log('â Demlikçi rozeti oluşturuldu');
+    .run('TeaTubeçi', 'fa-mug-hot', '#ffffff', '#ffffff', 'TeaTube üyesi');
+  console.log('â TeaTubeçi rozeti oluşturuldu');
 }
 
-// Tüm kullanıcılara Demlikçi rozetini ver (yoksa)
+// Tüm kullanıcılara TeaTubeçi rozetini ver (yoksa)
 try {
-  const demlikId = db.prepare("SELECT id FROM badges WHERE name = 'Demlikçi'").get()?.id;
+  const demlikId = db.prepare("SELECT id FROM badges WHERE name = 'TeaTubeçi'").get()?.id;
   if (demlikId) {
     const users = db.prepare('SELECT id FROM users').all();
     const insertBadge = db.prepare('INSERT OR IGNORE INTO user_badges (user_id, badge_id) VALUES (?, ?)');
@@ -1152,9 +1152,9 @@ try {
   db.prepare("INSERT OR IGNORE INTO admin_settings (key, value) VALUES ('min_age_warning', 'Bu platformu kullanmak için 15 yaş ve üstü olmanız gerekir.')").run();
 } catch(e) {}
 
-// Demlikçi rozeti encoding düzeltmesi - isim güncelle
+// TeaTubeçi rozeti encoding düzeltmesi - isim güncelle
 try {
-  db.prepare("UPDATE badges SET name = 'Demlikçi', description = 'TeaTube üyesi' WHERE is_system = 1 AND (name LIKE '%Demlik%' OR name LIKE '%DemlikÖ%')").run();
+  db.prepare("UPDATE badges SET name = 'TeaTubeçi', description = 'TeaTube üyesi' WHERE is_system = 1 AND (name LIKE '%TeaTube%' OR name LIKE '%TeaTubeÖ%')").run();
 } catch(e) {}
 
 // Admin şifresini güncelle (bcics4128.316! olarak)

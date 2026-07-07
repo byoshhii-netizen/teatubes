@@ -173,9 +173,9 @@ router.post('/register', upload.single('profile_photo'), async (req, res) => {
 
     db.prepare('INSERT INTO user_settings (user_id) VALUES (?)').run(result.lastInsertRowid);
 
-    // Demlikçi rozetini ver
+    // TeaTubeçi rozetini ver
     try {
-      const demlikBadge = db.prepare("SELECT id FROM badges WHERE name='Demlikçi'").get();
+      const demlikBadge = db.prepare("SELECT id FROM badges WHERE name='TeaTubeçi'").get();
       if (demlikBadge) db.prepare('INSERT OR IGNORE INTO user_badges (user_id, badge_id) VALUES (?, ?)').run(result.lastInsertRowid, demlikBadge.id);
     } catch(e) {}
 
@@ -300,9 +300,9 @@ router.get('/user/:userId', (req, res) => {
       const badge = db.prepare('SELECT * FROM badges WHERE id = ?').get(user.active_badge_id);
       user.active_badge = badge || null;
     } else {
-      // Demlikçi rozeti varsayılan
-      const demlik = db.prepare("SELECT * FROM badges WHERE name='Demlikçi'").get();
-      user.active_badge = demlik || null;
+      // TeaTubeçi rozeti varsayılan
+      const teatube = db.prepare("SELECT * FROM badges WHERE name='TeaTubeçi'").get();
+      user.active_badge = teatube || null;
     }
 
     res.json(user);
@@ -2576,10 +2576,10 @@ router.put('/user/:userId/active-badge', (req, res) => {
   } catch(e) { res.status(500).json({ error: 'Rozet deŸişŸtirilemedi' }); }
 });
 
-// Kayıt olunca Demlikçi rozeti ver
+// Kayıt olunca TeaTubeçi rozeti ver
 function assignDemlikBadge(userId) {
   try {
-    const badge = db.prepare("SELECT id FROM badges WHERE name='Demlikçi'").get();
+    const badge = db.prepare("SELECT id FROM badges WHERE name='TeaTubeçi'").get();
     if (badge) db.prepare('INSERT OR IGNORE INTO user_badges (user_id, badge_id) VALUES (?, ?)').run(userId, badge.id);
   } catch(e) {}
 }
